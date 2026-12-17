@@ -10,22 +10,23 @@
  */
 class Solution {
     public ListNode oddEvenList(ListNode head) {
-        if(head==null||head.next==null){
-            return head;
-        }
+       if(head==null || head.next==null){
+        return head;
+       }
        ListNode odd=head;
        ListNode even=head.next;
 
-       ListNode evenhead=even;
+       ListNode evenhead=even; //storing the even to lastly connect with the odd
+
        while(even!=null && even.next!=null){
-       odd.next=even.next;
-       odd=odd.next;
+        odd.next=even.next;
+        odd =odd.next;
+        
+        even.next=odd.next;
+        even =even.next;
 
-       even.next=odd.next;
-       even=even.next;
        }
-       odd.next=evenhead;
-       return head;
-
+      odd.next=evenhead; // now we are connecting them [1-3-5 to 2-4]
+      return head;
     }
 }
