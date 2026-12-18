@@ -10,17 +10,13 @@
  */
 class Solution {
     public ListNode middleNode(ListNode head) {
-        int length=0;
-        ListNode curr=head;
-        while(curr!=null){
-            length++;
-            curr=curr.next;
-        }
-        int middle=length/2;
-        curr=head;
-        for(int i=0;i<middle;i++){
-            curr=curr.next;
-        }
-        return curr;
+      ListNode slow=head;
+      ListNode fast=head;
+
+      while(fast!=null && fast.next!=null){
+        slow=slow.next; // slow moves one point
+        fast=fast.next.next;//fast moves two point when fast or fast.next == null we should return the slow 
+      }
+      return slow;
     }
 }
